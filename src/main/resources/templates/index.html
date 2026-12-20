@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuMind AI | Dashboard</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">✦ DocuMind <span>AI</span></a><span class="top-note">Document Intelligence Workspace</span></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">SMART DOCUMENT WORKSPACE</p><h1>Understand your documents<br><em>in seconds.</em></h1><p class="muted">Upload a PDF or text document to extract key details and run completeness checks.</p></div><div class="hero-mark">D<span>✦</span></div></section>
+<div th:if="${success}" class="alert success" th:text="${success}"></div><div th:if="${error}" class="alert error" th:text="${error}"></div>
+<section class="stats">
+<div class="stat"><span>Total documents</span><strong th:text="${total}">0</strong></div>
+<div class="stat"><span>Needs attention</span><strong th:text="${needsReview}">0</strong></div>
+<div class="stat"><span>Ready for review</span><strong th:text="${reviewRequired}">0</strong></div>
+</section>
+<section class="panel upload-panel"><div><p class="eyebrow">START ANALYSIS</p><h2>Upload a document</h2><p class="muted">Supported formats: PDF and TXT · Maximum size: 10 MB</p></div>
+<form method="post" enctype="multipart/form-data" action="/documents/upload" class="upload-form" id="uploadForm">
+<label class="dropzone" for="fileInput"><span class="upload-icon">↑</span><strong id="fileLabel">Choose a document</strong><small>or drag and drop it here</small><input id="fileInput" type="file" name="file" accept=".pdf,.txt" required></label>
+<button class="button" type="submit">Analyze document <span>→</span></button>
+</form></section>
+<section class="section-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Recent documents</h2></div><span class="muted" th:text="${total} + ' total'">0 total</span></section>
+<div class="table-wrap"><table><thead><tr><th>DOCUMENT</th><th>EXTRACTED EMAIL</th><th>STATUS</th><th>UPLOADED</th><th></th></tr></thead>
+<tbody><tr th:each="doc : ${documents}"><td><div class="file-cell"><span class="file-icon">PDF</span><div><strong th:text="${doc.originalFilename}">sample.pdf</strong><small th:text="${#numbers.formatDecimal(doc.fileSize / 1024.0,1,1)} + ' KB'">0 KB</small></div></div></td><td th:text="${doc.extractedEmail != null ? doc.extractedEmail : 'Not detected'}">Not detected</td><td><span class="status" th:classappend="${doc.verificationStatus == 'NEEDS_REVIEW' ? ' warn' : (doc.verificationStatus == 'MANUALLY_REVIEWED' ? ' done' : ' info')}" th:text="${doc.verificationStatus}">NEEDS_REVIEW</span></td><td th:text="${#temporals.format(doc.uploadedAt,'dd MMM yyyy HH:mm')}">Date</td><td><a class="view-link" th:href="@{/documents/{id}(id=${doc.id})}">View →</a></td></tr>
+<tr th:if="${#lists.isEmpty(documents)}"><td colspan="5" class="empty">No documents yet. Upload your first PDF or TXT file to begin.</td></tr></tbody></table></div>
+<p class="disclaimer">Demo note: automated checks identify missing or inconsistent fields. They do not verify whether an official document is genuine.</p>
+</main><script th:src="@{/js/app.js}"></script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Document Review | DocuMind AI</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header class="topbar"><a class="brand" href="/">✦ DocuMind <span>AI</span></a><a class="back" href="/">← Dashboard</a></header><main class="container detail-container">
+<div th:if="${success}" class="alert success" th:text="${success}"></div>
+<p class="eyebrow">DOCUMENT ANALYSIS</p><h1 class="detail-title" th:text="${document.originalFilename}">Document</h1>
+<div class="result-banner"><div><span class="muted">Review status</span><h2 th:text="${document.verificationStatus}">NEEDS_REVIEW</h2><p th:text="${document.verificationNotes}">Notes</p></div><span class="status info">Human review required</span></div>
+<section class="panel"><p class="eyebrow">EXTRACTED INFORMATION</p><h2>Key fields</h2><div class="field-grid">
+<div class="field"><span>Full name</span><strong th:text="${document.extractedName != null ? document.extractedName : 'Not detected'}">Not detected</strong></div>
+<div class="field"><span>Email address</span><strong th:text="${document.extractedEmail != null ? document.extractedEmail : 'Not detected'}">Not detected</strong></div>
+<div class="field"><span>Phone number</span><strong th:text="${document.extractedPhone != null ? document.extractedPhone : 'Not detected'}">Not detected</strong></div>
+<div class="field"><span>Document date</span><strong th:text="${document.documentDate != null ? document.documentDate : 'Not detected'}">Not detected</strong></div>
+</div></section>
+<section class="panel"><p class="eyebrow">TEXT EXTRACTION</p><h2>Extracted text preview</h2><pre class="extracted" th:text="${document.extractedText}">Text preview</pre></section>
+<div class="actions"><form th:action="@{/documents/{id}/review(id=${document.id})}" method="post"><button class="button" type="submit">Mark as manually reviewed</button></form><form th:action="@{/documents/{id}/delete(id=${document.id})}" method="post" onsubmit="return confirm('Delete this document record?')"><button class="button danger" type="submit">Delete document</button></form></div>
+<p class="disclaimer">Important: this is a student project prototype. It checks text and field completeness only; it does not establish document authenticity or replace official verification.</p>
+</main></body></html>

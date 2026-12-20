@@ -1,0 +1,8 @@
+DOCUMENT INFORMATION
+Name: Vedika Patil
+Email: vedika.example@email.com
+Phone: 9876543210
+Date: 20-12-2026
+
+This is a sample document created for testing the DocuMind AI student project.
+It contains sample details only. Do not use real personal or sensitive information.
