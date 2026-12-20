@@ -16,7 +16,6 @@ It allows users to upload PDF and TXT files, extract text, detect important info
 - HTML
 - CSS
 - JavaScript
-- Thymeleaf
 - Maven
 
 ## Features
@@ -33,13 +32,6 @@ It allows users to upload PDF and TXT files, extract text, detect important info
 - Manual Review Status
 - Delete Uploaded Documents
 
-## Project Output
-
-- Dashboard
-- Document Upload Page
-- Extracted Information
-- Extracted Text Preview
-- Document Review Status
 
 ## Project Structure
 
